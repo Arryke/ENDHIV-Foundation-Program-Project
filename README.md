@@ -22,7 +22,6 @@ The primary objective was to transform fragmented healthcare program data into a
 3.	Track missed appointments, follow-up calls, and patient returns following follow-up.
 4.	Monitor medicine stock levels, stockout days, and dispensing trends across antiretroviral regimens.
 5.	Improve the accessibility and interpretation of program performance information through interactive visualizations.
-By leveraging data analytics, the project seeks to transform raw membership data into actionable insights that support MyGym’s long-term growth, competitiveness, and member-centric innovation.
 
 ## Document Purpose: 
 This documentation summarizes the key insights derived from the ENDHIV Foundation project. This documentation serves as a guide for project stakeholders, providing insights into the project's objectives, data sources, data analysis, and any other relevant information.
