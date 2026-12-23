@@ -7,8 +7,8 @@ The ENDHIV Foundation HIV Program Dashboard is a healthcare data analytics proje
 - How do facilities compare against program targets?
 - What are the patterns in missed appointments and patient follow-up?
 - Which antiretroviral regimens experience stockouts, and how are medicine dispensing activities changing over time?
-
-![ENDHIV Foundation Program Dashboard](https://github.com/Arryke/ENDHIV-Foundation-Program-Project/blob/main/Dashboard%20Snapshot.png)
+ENDHIV
+![ Foundation Program Dashboard](https://github.com/Arryke/ENDHIV-Foundation-Program-Project/blob/main/Dashboard%20Snapshot.png)
 
 **Sources** [Dashboard Report](https://github.com/Arryke/ENDHIV-Foundation-Program-Project/blob/main/ENDHIV_Project.pbix) | 
 ### Key Findings
@@ -101,6 +101,7 @@ Dashboard: [Click here to interact with the dashboard](https://github.com/Arryke
 
 Project demonstration: [Click here to view the demovideo](https://github.com/Arryke/ENDHIV-Foundation-Program-Project/blob/main/EndHIV_Demovideo.mp4)
 
+![ Foundation Program Dashboard](https://github.com/Arryke/ENDHIV-Foundation-Program-Project/blob/main/EndHIV_Demovideo.mp4)
 ## Recommendation:
 Based on the dashboard findings, the following actions could be considered within the simulated program scenario:
 1. Investigate the factors contributing to the reported TLD stockout days and strengthen stock monitoring and replenishment processes.
