@@ -79,9 +79,9 @@ The dashboard recorded: 103 missed appointments, 77 follow-up calls made,51 pati
 The facility performance table enables comparison of viral suppression and ART initiation rates across participating facilities. All facilities were behind on their viral suppression rate target, but met their ART initiation rate target. 
 This allows program teams to identify facilities that may need additional investigation, targeted support, or further review of their service delivery processes. 
 
-Dashboard: [Click here to interact with the dashboard](https://github.com/Rikky101/ENDHIV-Foundation-Program-Project/blob/main/YHPT%20HIV.pbix) 
+Dashboard: [Click here to interact with the dashboard](https://github.com/Arryke/ENDHIV-Foundation-Program-Project/blob/main/ENDHIV_Project.pbix) 
 
-Project demonstration: [Click here to view the demovideo](https://github.com/Rikky101/ENDHIV-Foundation-Program-Project/blob/main/ENDHIV%20Foundation%20Project%20Demovideo.mp4)
+Project demonstration: [Click here to view the demovideo](https://github.com/Arryke/ENDHIV-Foundation-Program-Project/blob/main/EndHIV_Demovideo.mp4)
 
 ## Recommendation:
 Based on the dashboard findings, the following actions could be considered within the simulated program scenario:
