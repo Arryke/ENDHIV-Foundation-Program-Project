@@ -8,10 +8,9 @@ The ENDHIV Foundation HIV Program Dashboard is a healthcare data analytics proje
 - What are the patterns in missed appointments and patient follow-up?
 - Which antiretroviral regimens experience stockouts, and how are medicine dispensing activities changing over time?
 
-### Dashboard Snapshot
+![ENDHIV Foundation Program Dashboard](https://github.com/Arryke/ENDHIV-Foundation-Program-Project/blob/main/Dashboard%20Snapshot.png)
 
-![ENDHIV Foundation Program Dashboard](
-
+**Sources** [Dashboard Report](https://github.com/Arryke/ENDHIV-Foundation-Program-Project/blob/main/ENDHIV_Project.pbix) | 
 ### Key Findings
 
 - **Viral suppression and retention:** 73% viral suppression rate and 78% patient retention rate.
