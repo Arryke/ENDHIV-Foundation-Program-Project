@@ -1,4 +1,23 @@
 # ENDHIV Foundation Program Project
+### Monitoring HIV Treatment Outcomes and Healthcare Program Performance
+## Executive Summary
+
+The ENDHIV Foundation HIV Program Dashboard is a healthcare data analytics project based on a simulated scenario involving a Nigerian NGO providing HIV treatment and care services across six healthcare facilities in Lagos and Abuja. Developed using Microsoft Power BI, the dashboard explores key program questions: 
+- How well is the program performing in viral suppression and patient retention?
+- How do facilities compare against program targets?
+- What are the patterns in missed appointments and patient follow-up?
+- Which antiretroviral regimens experience stockouts, and how are medicine dispensing activities changing over time?
+
+### Dashboard Snapshot
+
+![ENDHIV Foundation Program Dashboard](
+
+### Key Findings
+
+- **Viral suppression and retention:** 73% viral suppression rate and 78% patient retention rate.
+- **Medicine availability:** TLD recorded 52 stockout days, while other regimens recorded zero stockout days.
+- **Patient follow-up:** 103 missed appointments, 77 follow-up calls, and 51 recorded patient returns after follow-up.
+- **Facility performance:** All six facilities were below their viral suppression targets but met their ART initiation targets.
 ## Overview
 The EndHIV Foundation HIV Program Dashboard is a healthcare data analytics project based on a simulated scenario involving EndHIV Foundation. This Nigerian non-governmental organization provides HIV treatment and care services across six healthcare facilities in Lagos and Abuja.
 The project addresses a common operational challenge: managing program information across multiple Excel files. These processes can be time-consuming, increase the risk of reporting errors, and delay access to actionable information. Using Microsoft Power BI, I developed an interactive dashboard that brings together patient records, viral load testing, facility information, pharmacy stock data, and program targets to provide a consolidated view of program performance. The dashboard is designed to help stakeholders monitor key performance indicators, identify operational gaps, and make more informed decisions about patient follow-up, treatment outcomes, and medicine availability.
