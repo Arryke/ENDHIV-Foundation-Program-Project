@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ENDHIV Foundation Program — a Power BI healthcare analytics project monitoring HIV treatment outcomes and program performance.">
+  <title>ENDHIV Foundation Program | Power BI Healthcare Analytics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --blue: #1d4ed8;
+      --blue-dark: #0f295c;
+      --blue-deep: #091a3d;
+      --blue-soft: #e8effc;
+      --blue-pale: #f5f8fd;
+      --ink: #162238;
+      --muted: #586782;
+      --line: #d9e3f2;
+      --white: #ffffff;
+      --accent: #2563eb;
+      --shadow: 0 16px 45px rgba(15, 41, 92, .08);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+    body {
+      margin: 0; color: var(--ink); background: var(--white);
+      font-family: "DM Sans", sans-serif; line-height: 1.7;
+    }
+    a { color: inherit; }
+    .hero {
+      padding: 72px 0 46px; text-align: center;
+      background: linear-gradient(180deg, var(--blue-pale), var(--white) 92%);
+      border-bottom: 1px solid var(--line);
+    }
+    .eyebrow {
+      color: var(--blue); font-size: 12px; text-transform: uppercase;
+      letter-spacing: 2px; font-weight: 800;
+    }
+    h1, h2, h3 { font-family: Manrope, sans-serif; line-height: 1.2; letter-spacing: -.65px; }
+    h1 { font-size: clamp(36px, 6vw, 58px); margin: 14px 0 10px; color: var(--blue-dark); }
+    .subtitle { font-size: clamp(16px, 2.5vw, 20px); color: #3b527a; font-weight: 600; margin: 0 auto; max-width: 780px; }
+    .toc-bar {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(255, 255, 255, .95); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      max-width: 1160px; margin: auto; padding: 12px 28px;
+      display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap;
+    }
+    .nav a {
+      text-decoration: none; color: var(--blue-dark); font-size: 12px;
+      font-weight: 700; padding: 8px 13px; border-radius: 99px;
+      transition: .2s ease;
+    }
+    .nav a:hover { background: var(--blue-soft); color: var(--blue); }
+    .wrap { width: min(1060px, calc(100% - 44px)); margin: auto; }
+    .actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 11px 18px; border-radius: 9px; text-decoration: none;
+      font-weight: 700; font-size: 13px; transition: .2s ease;
+    }
+    .btn.primary { background: var(--blue-dark); color: var(--white); }
+    .btn.primary:hover { background: var(--blue); transform: translateY(-2px); }
+    .btn.secondary { border: 1px solid #b8cae8; color: var(--blue-dark); background: var(--white); }
+    .btn.secondary:hover { background: var(--blue-soft); }
+    section { padding: 58px 0; }
+    section.alt { background: var(--blue-pale); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .section-head { margin-bottom: 24px; }
+    .section-head h2 { font-size: clamp(25px, 4vw, 34px); margin: 8px 0 10px; color: var(--blue-dark); }
+    .section-head p { color: var(--muted); max-width: 800px; margin: 0; }
+    .questions { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 20px 0 0; }
+    .question {
+      background: var(--white); border: 1px solid var(--line); border-radius: 12px;
+      padding: 15px 17px; color: #334666; font-size: 14px;
+    }
+    .question b { color: var(--blue); margin-right: 8px; }
+    .snapshot { background: var(--white); padding: 11px; border: 1px solid var(--line); border-radius: 15px; box-shadow: var(--shadow); }
+    .snapshot img { display: block; width: 100%; height: auto; border-radius: 9px; }
+    .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 24px 0; }
+    .metric { padding: 19px; border-radius: 13px; background: var(--white); border: 1px solid var(--line); }
+    .metric strong { display: block; color: var(--blue-dark); font: 800 30px Manrope, sans-serif; }
+    .metric span { color: var(--muted); font-size: 12px; font-weight: 600; }
+    .findings { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .finding { background: var(--white); border: 1px solid var(--line); border-radius: 13px; padding: 19px 20px; }
+    .finding h3 { font-size: 16px; margin: 0 0 7px; color: var(--blue-dark); }
+    .finding p { margin: 0; color: var(--muted); font-size: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 17px; }
+    .panel { background: var(--white); border: 1px solid var(--line); border-radius: 14px; padding: 22px; box-shadow: 0 6px 20px rgba(15, 41, 92, .04); }
+    .panel h3 { font-size: 17px; margin: 0 0 11px; color: var(--blue-dark); }
+    .panel p, .panel li { color: var(--muted); font-size: 14px; }
+    ul.clean, ol.clean { padding-left: 19px; margin: 9px 0 0; }
+    li { margin: 7px 0; }
+    .data-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .data-item { padding: 16px; border: 1px solid var(--line); border-radius: 11px; background: var(--white); }
+    .data-item a { display: inline-block; font-size: 14px; color: var(--blue); font-weight: 800; text-decoration: none; border-bottom: 1px solid #9db9eb; }
+    .data-item a:hover { color: var(--blue-dark); border-color: var(--blue-dark); }
+    .data-item span { display: block; color: var(--muted); font-size: 13px; margin-top: 4px; }
+    .tagrow { display: flex; flex-wrap: wrap; gap: 9px; }
+    .tag { background: var(--blue-soft); color: var(--blue-dark); border: 1px solid #c9daf6; padding: 7px 11px; border-radius: 99px; font-size: 12px; font-weight: 700; }
+    .video-shell { background: var(--blue-deep); padding: 11px; border-radius: 15px; box-shadow: var(--shadow); }
+    video { width: 100%; display: block; border-radius: 8px; background: var(--blue-deep); }
+    .callout { border-left: 4px solid var(--blue); background: var(--blue-pale); padding: 17px 19px; border-radius: 0 10px 10px 0; color: var(--blue-dark); font-size: 14px; font-weight: 500; }
+    footer { background: var(--blue-deep); color: #dce7fa; padding: 32px 0; }
+    footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: center; }
+    footer a { color: var(--white); font-weight: 700; text-decoration: none; }
+    @media (max-width: 760px) {
+      .nav { gap: 3px; padding: 10px 12px; }
+      .nav a { padding: 7px 9px; font-size: 11px; }
+      .hero { padding: 54px 0 36px; }
+      .metrics { grid-template-columns: repeat(2, 1fr); }
+      .questions, .grid-2, .findings, .data-list { grid-template-columns: 1fr; }
+      section { padding: 46px 0; }
+    }
+    @media (max-width: 420px) {
+      .wrap { width: min(100% - 30px, 1060px); }
+      .metric { padding: 15px; }
+      .metric strong { font-size: 25px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Power BI · Healthcare Analytics</div>
+      <h1>ENDHIV Foundation Program</h1>
+      <p class="subtitle">Monitoring HIV Treatment Outcomes and Healthcare Program Performance</p>
+    </div>
+  </header>
+
+  <nav class="toc-bar nav" aria-label="Project sections">
+    <a href="#overview">Overview</a>
+    <a href="#findings">Findings</a>
+    <a href="#scope">Project Scope</a>
+    <a href="#data-analysis">Data Analysis</a>
+    <a href="#demo">Demo</a>
+    <a href="#recommendations">Recommendations</a>
+    <a href="#conclusion">Conclusion</a>
+  </nav>
+
+  <main>
+    <section id="overview">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">01 / Executive Summary</div>
+          <h2>From fragmented records to program-wide visibility</h2>
+          <p>
+            The ENDHIV Foundation HIV Program Dashboard is a healthcare data analytics project based on a simulated
+            scenario involving a Nigerian non-governmental organization providing HIV treatment and care services
+            across six healthcare facilities in Lagos and Abuja. The project addresses a common operational challenge:
+            managing program information across multiple Excel files. These processes can be time-consuming, increase
+            the risk of reporting errors, and delay access to actionable information. Using Microsoft Power BI, I
+            developed an interactive dashboard that brings together patient records, viral load testing, facility
+            information, pharmacy stock data, and program targets to provide a consolidated view of program performance.
+          </p>
+        </div>
+        <p><strong>The dashboard was designed to answer the following business questions:</strong></p>
+        <div class="questions">
+          <div class="question"><b>01</b> How well is the program performing in viral suppression and patient retention?</div>
+          <div class="question"><b>02</b> How do facilities compare against program targets?</div>
+          <div class="question"><b>03</b> What are the patterns in missed appointments and patient follow-up?</div>
+          <div class="question"><b>04</b> Which antiretroviral regimens experience stockouts, and how are medicine dispensing activities changing over time?</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="alt" id="dashboard-preview">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Dashboard Preview</div>
+          <h2>Dashboard Snapshot</h2>
+        </div>
+        <div class="snapshot">
+          <img src="https://raw.githubusercontent.com/Arryke/ENDHIV-Foundation-Program-Project/main/Dashboard%20Snapshot.png" alt="ENDHIV Foundation Power BI dashboard snapshot">
+        </div>
+        <div class="actions">
+          <a class="btn primary" href="https://raw.githubusercontent.com/Arryke/ENDHIV-Foundation-Program-Project/main/ENDHIV_Project.pbix" download="ENDHIV_Project.pbix">Download Power BI Report</a>
+          <a class="btn secondary" href="https://raw.githubusercontent.com/Arryke/ENDHIV-Foundation-Program-Project/main/Dataset.zip" download="Dataset.zip">Download Dataset</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="findings">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Key Findings</h2>
+        </div>
+        <div class="metrics">
+          <div class="metric"><strong>73%</strong><span>Viral suppression rate</span></div>
+          <div class="metric"><strong>78%</strong><span>Patient retention rate</span></div>
+          <div class="metric"><strong>103</strong><span>Missed appointments</span></div>
+          <div class="metric"><strong>52</strong><span>TLD stockout days</span></div>
+        </div>
+        <div class="findings">
+          <article class="finding">
+            <h3>Viral suppression and retention</h3>
+            <p>The dashboard reported a 73% viral suppression rate and a 78% patient retention rate. These indicators provide a high-level view of program performance and can help stakeholders identify areas for closer review.</p>
+          </article>
+          <article class="finding">
+            <h3>Medicine availability</h3>
+            <p>TLD recorded 52 stockout days, while other regimens recorded zero stockout days.</p>
+          </article>
+          <article class="finding">
+            <h3>Patient follow-up</h3>
+            <p>The dashboard recorded 103 missed appointments, 77 follow-up calls, and 51 patients recorded as having returned after follow-up.</p>
+          </article>
+          <article class="finding">
+            <h3>Facility performance</h3>
+            <p>All six facilities were below their viral suppression targets but met their ART initiation targets.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="alt" id="scope">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">02 / Project Scope</div>
+          <h2>Two connected areas of program performance</h2>
+          <p>The dashboard focuses on a program overview and operational performance, supported by interactive filters for facility, date, and age group.</p>
+        </div>
+        <div class="grid-2">
+          <div class="panel">
+            <h3>Program Overview</h3>
+            <p>This section provides a high-level view of HIV program performance through KPI cards, charts, trends, and interactive filters.</p>
+            <ul class="clean">
+              <li>Active patient count and total viral load tests</li>
+              <li>Patient retention and viral suppression rates</li>
+              <li>New patient initiations and treatment status distribution</li>
+              <li>Patient demographics by age group and gender</li>
+              <li>Regimen distribution by gender</li>
+              <li>Viral suppression trends over time</li>
+            </ul>
+            <h3 style="margin-top:22px">Business Objective</h3>
+            <p>The primary objective was to transform fragmented healthcare program data into a consolidated and interactive reporting solution to monitor key HIV indicators, compare facility performance, track patient follow-up, monitor medicine availability, and improve access to program information through interactive visualizations.</p>
+          </div>
+          <div class="panel">
+            <h3>Operational Performance</h3>
+            <p>This section focuses on patient follow-up, facility performance, and pharmacy operations.</p>
+            <ul class="clean">
+              <li>Kept and missed appointments</li>
+              <li>Follow-up calls and patient returns after follow-up</li>
+              <li>Facility-level viral suppression and ART initiation rates</li>
+              <li>Stockout days by antiretroviral regimen</li>
+              <li>Current stock levels</li>
+              <li>Medicine dispensing trends over time</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="data-analysis">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">03 / Data Analysis</div>
+          <h2>Data sources and preparation</h2>
+          <p>Five datasets supported analysis across patient outcomes, viral load testing, facilities, pharmacy operations, and program targets.</p>
+        </div>
+        <div class="data-list">
+          <div class="data-item">
+            <a href="https://raw.githubusercontent.com/Rikky101/ENDHIV-Foundation-Program-Project/main/patients.csv" download="patients.csv">Patients</a>
+            <span>19 columns and 400 rows of patient information and treatment-related records, including patient name, gender, age group, last appointment date, and drug regimen.</span>
+          </div>
+          <div class="data-item">
+            <a href="https://raw.githubusercontent.com/Rikky101/ENDHIV-Foundation-Program-Project/main/viral_load_tests.csv" download="viral_load_tests.csv">Viral Load Tests</a>
+            <span>9 columns and 737 rows of viral load testing and suppression monitoring, including test reason, test month, and suppression outcome.</span>
+          </div>
+          <div class="data-item">
+            <a href="https://raw.githubusercontent.com/Rikky101/ENDHIV-Foundation-Program-Project/main/facilities.csv" download="facilities.csv">Facilities</a>
+            <span>5 columns and 6 rows of facility information, including facility name, state, and local government area.</span>
+          </div>
+          <div class="data-item">
+            <a href="https://raw.githubusercontent.com/Rikky101/ENDHIV-Foundation-Program-Project/main/pharmacy_stock.csv" download="pharmacy_stock.csv">Pharmacy Stock</a>
+            <span>9 columns and 216 rows of regimen stock levels, stockout information, and pharmacy operations, including opening stock, closing stock, and dispensed tablets.</span>
+          </div>
+          <div class="data-item">
+            <a href="https://raw.githubusercontent.com/Rikky101/ENDHIV-Foundation-Program-Project/main/targets.csv" download="targets.csv">Targets</a>
+            <span>5 columns and 6 rows of program performance targets, including viral suppression and ART initiation targets.</span>
+          </div>
+        </div>
+        <div style="height:22px"></div>
+        <div class="panel">
+          <h3>Power BI Data Preparation</h3>
+          <ol class="clean">
+            <li><strong>Calendar table creation:</strong> A dedicated calendar table was created to support date-based analysis and time-related filtering in the dashboard.</li>
+            <li><strong>Table relationships:</strong> Relationships were established between relevant tables to connect the datasets and support analysis across patient, viral load testing, facility, pharmacy/stock, and target information.</li>
+          </ol>
+          <p>These steps support consistent date filtering and allow visuals to draw on related information across the model.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="alt" id="skills">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">04 / Skills Demonstrated</div>
+          <h2>Tools and analytical skills</h2>
+        </div>
+        <div class="tagrow">
+          <span class="tag">Microsoft Power BI</span>
+          <span class="tag">Data Cleaning and Preparation</span>
+          <span class="tag">Data Modelling and Relationships</span>
+          <span class="tag">KPI Development</span>
+          <span class="tag">Performance Monitoring</span>
+          <span class="tag">Time Intelligence</span>
+          <span class="tag">Data Visualization</span>
+          <span class="tag">Interactive Dashboard Design</span>
+          <span class="tag">Communication of Data-Driven Insights</span>
+        </div>
+        <div style="height:26px"></div>
+        <div class="panel">
+          <h3>Potential Dashboard Users</h3>
+          <ul class="clean">
+            <li><strong>Program coordinators and management:</strong> Review key performance indicators and monitor program performance across facilities.</li>
+            <li><strong>Facility teams:</strong> Compare facility-level indicators and identify areas that may warrant further review.</li>
+            <li><strong>Patient follow-up teams:</strong> Monitor missed appointments, follow-up calls, and recorded returns after follow-up.</li>
+            <li><strong>Pharmacy and supply teams:</strong> Review stock levels, stockout days, and dispensing trends by regimen.</li>
+            <li><strong>Monitoring and reporting teams:</strong> Use the dashboard to explore trends and prepare program performance discussions.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="demo">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">05 / Project Demonstration</div>
+          <h2>Dashboard Walkthrough</h2>
+          <p>The demo video walks through the dashboard's main features, explains the purpose of each section, highlights key findings, and demonstrates the data-refresh workflow.</p>
+        </div>
+        <div class="video-shell">
+          <video controls preload="metadata" playsinline>
+            <source src="https://raw.githubusercontent.com/Arryke/ENDHIV-Foundation-Program-Project/main/EndHIV_Demovideo.mp4" type="video/mp4">
+            Your browser does not support HTML5 video.
+          </video>
+        </div>
+      </div>
+    </section>
+
+    <section class="alt" id="recommendations">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">06 / Recommendations</div>
+          <h2>Potential areas for operational attention</h2>
+          <p>Based on the dashboard findings, the following actions could be considered within the simulated program scenario.</p>
+        </div>
+        <div class="panel">
+          <ol class="clean">
+            <li>Investigate the factors contributing to the reported TLD stockout days and strengthen stock monitoring and replenishment processes.</li>
+            <li>Review facility-level viral suppression results against the applicable program targets.</li>
+            <li>Examine missed appointment patterns and strengthen follow-up processes for patients who miss scheduled visits and do not return after a follow-up call.</li>
+            <li>Monitor the outcomes of follow-up activities to understand patient re-engagement patterns.</li>
+            <li>Use the dispensing and stock dashboards to support inventory planning and improve visibility into medicine availability.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section id="conclusion">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">07 / Conclusion</div>
+          <h2>Turning healthcare data into clearer decisions</h2>
+          <p>
+            This project provided an opportunity to apply data analytics to a healthcare program scenario,
+            translating multiple datasets into a consolidated view of program performance. Beyond visualization,
+            the project involved thinking about how different data sources relate to one another, which indicators
+            matter to program stakeholders, and how information can be presented to make potential operational
+            gaps easier to identify.
+          </p>
+        </div>
+        <div class="callout">This project is based on a simulated HIV program scenario and is intended for demonstration and analytical learning.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div><strong>ENDHIV Foundation Program</strong><br><small>Power BI · Healthcare Analytics</small></div>
+      <div>Contact: <a href="mailto:balogunaryke@gmail.com">balogunaryke@gmail.com</a></div>
+    </div>
+  </footer>
+</body>
+</html>
